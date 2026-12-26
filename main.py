@@ -1,7 +1,8 @@
-"""Emit my one-line grilled cheese recipe for the make.fun bounty.
+"""Emit my one-line grilled cheese recipe as entry.txt.
 
-Running this script writes the entry text into entry.txt, either in
-the harness-provided /output folder or a local output/ fallback.
+The whole entry is a single sentence about buttered sourdough and a
+slow griddle; this script just persists it wherever the runner
+expects output to land.
 """
 
 import os
@@ -9,20 +10,20 @@ import os
 ENTRY = "Butter sourdough outside, layer sharp cheddar and mozzarella with a thin smear of mayo inside, griddle low and slow until deep gold, rest one minute, then pull apart for the cheese stretch."
 
 
-def pick_directory():
+def choose_output_dir():
     # Prefer the mounted /output volume when the runner provides one.
     if os.path.isdir("/output"):
         return "/output"
-    fallback = os.path.join(os.getcwd(), "output")
-    os.makedirs(fallback, exist_ok=True)
-    return fallback
+    local = os.path.join(os.getcwd(), "output")
+    os.makedirs(local, exist_ok=True)
+    return local
 
 
 def main():
-    target = os.path.join(pick_directory(), "entry.txt")
-    with open(target, "w", encoding="utf-8") as fh:
-        fh.write(ENTRY)
-    print(f"wrote {len(ENTRY)} chars to {target}")
+    destination = os.path.join(choose_output_dir(), "entry.txt")
+    with open(destination, "w", encoding="utf-8") as handle:
+        handle.write(ENTRY)
+    print("entry written to", destination)
 
 
 if __name__ == "__main__":
